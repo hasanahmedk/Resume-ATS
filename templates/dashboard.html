@@ -1,0 +1,1675 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <!-- Meta Tags -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Modern Bootstrap 5 Admin Template - Clean, responsive dashboard">
+    <meta name="keywords" content="bootstrap, admin, dashboard, template, modern, responsive">
+    <meta name="author" content="Bootstrap Admin Template">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Modern Bootstrap Admin Template">
+    <meta property="og:description" content="Clean and modern admin dashboard template built with Bootstrap 5">
+    <meta property="og:type" content="website">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='assets/icons/favicon.svg') }}">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='assets/icons/favicon.png') }}">
+    
+    <!-- Preconnect to external domains -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/main.css') }}">
+
+    <script type="importmap">
+        {
+            "imports": {
+                "alpinejs": "https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/module.esm.js",
+                "@popperjs/core": "https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/esm/index.js"
+            }
+        }
+    </script>
+
+    <!-- ATS Custom Styles (Inline until SCSS is compiled) -->
+    <style>
+        /* View Management */
+        .view {
+            display: none;
+            opacity: 0;
+        }
+        .view.active-view {
+            display: block !important;
+            animation: slideInFade var(--duration-normal) var(--easing-smooth) forwards;
+        }
+
+        /* Smooth Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideInFade {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -1000px 0;
+            }
+            100% {
+                background-position: 1000px 0;
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        /* File Upload Zone */
+        .upload-zone .upload-label {
+            border: 2px dashed #dee2e6;
+            background: #f8f9fa;
+            transition: all var(--duration-normal) var(--easing-smooth),
+                        border-color var(--duration-fast) var(--easing-smooth),
+                        transform var(--duration-fast) var(--easing-smooth);
+            cursor: pointer;
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .upload-zone .upload-label:hover {
+            border-color: #0d6efd;
+            background: rgba(13, 110, 253, 0.05);
+            transform: scale(1.01);
+        }
+
+        .upload-zone .upload-label:active {
+            transform: scale(0.99);
+        }
+
+        .upload-zone .upload-label .bi {
+            transition: transform var(--duration-normal) var(--easing-bounce);
+        }
+
+        .upload-zone .upload-label:hover .bi {
+            transform: translateY(-4px);
+        }
+
+        [data-bs-theme="dark"] .upload-zone .upload-label {
+            border-color: #495057;
+            background: #1f2937;
+            color: #f8fafc;
+        }
+
+        [data-bs-theme="dark"] .upload-zone .upload-label:hover {
+            background: #111827;
+            border-color: #6c757d;
+        }
+
+        .admin-sidebar,
+        .hamburger-menu {
+            display: none !important;
+        }
+
+        .admin-wrapper,
+        .admin-main,
+        .admin-header {
+            margin-left: 0 !important;
+            padding-left: 0 !important;
+            width: 100% !important;
+        }
+
+        .admin-footer {
+            margin-left: 0 !important;
+            width: 100% !important;
+        }
+
+        .score-ring {
+            width: 140px;
+            height: 140px;
+            margin: 0 auto 1rem;
+            position: relative;
+            display: grid;
+            place-items: center;
+        }
+
+        .score-ring svg {
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+        }
+
+        .score-ring .score-label {
+            position: absolute;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #212529;
+        }
+
+        .card-score-ring {
+            width: 64px;
+            height: 64px;
+            position: relative;
+            display: grid;
+            place-items: center;
+            transition: transform var(--duration-normal) var(--easing-bounce);
+            will-change: transform;
+        }
+
+        .card-score-ring svg {
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+        }
+
+        .card-score-ring .card-score-label {
+            position: absolute;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #212529;
+        }
+
+        .card-score-ring .card-score-progress,
+        .score-ring .score-progress {
+            stroke-dasharray: 302;
+            stroke-dashoffset: 302;
+            transition: stroke-dashoffset 0.6s ease, stroke 0.3s ease;
+        }
+
+        /* Color coding for score rings */
+        .card-score-ring[data-score-level="high"] .card-score-progress {
+            stroke: #198754 !important; /* Green for ≥80% */
+        }
+
+        .card-score-ring[data-score-level="medium"] .card-score-progress {
+            stroke: #ffc107 !important; /* Yellow for ≥70% */
+        }
+
+        .card-score-ring[data-score-level="low"] .card-score-progress {
+            stroke: #dc3545 !important; /* Red for <70% */
+        }
+
+        [data-bs-theme="dark"] .card-score-ring .card-score-label {
+            color: #f8fafc;
+        }
+
+        @media (max-width: 576px) {
+            .scan-item-footer {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .scan-item-actions {
+                width: 100%;
+                justify-content: flex-end;
+            }
+        }
+
+        [data-bs-theme="dark"] .score-ring .score-label {
+            color: #f8fafc;
+        }
+
+        /* File Preview */
+        .file-preview {
+            animation: slideInUp var(--duration-normal) var(--easing-smooth);
+            border-left: 3px solid #198754;
+        }
+
+        /* Progress Bar Animation */
+        .progress-bar {
+            transition: width var(--duration-slow) var(--easing-smooth);
+        }
+
+        /* Modal Animations */
+        .modal.fade .modal-dialog {
+            transition: transform var(--duration-normal) var(--easing-smooth),
+                        opacity var(--duration-normal) var(--easing-smooth);
+        }
+
+        .modal.show .modal-dialog {
+            animation: scaleIn var(--duration-normal) var(--easing-smooth);
+        }
+
+        /* Hidden class */
+        .hidden {
+            display: none !important;
+        }
+
+        /* Scan Item Enhancements */
+        .scan-item {
+            transition: all var(--duration-normal) var(--easing-smooth),
+                        transform var(--duration-normal) var(--easing-out),
+                        box-shadow var(--duration-normal) var(--easing-smooth);
+            height: 100%; /* Ensure consistent height in grid */
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(0, 0, 0, 0.125);
+            will-change: transform, box-shadow;
+        }
+
+        .scan-item .card-body {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            min-height: 160px; /* Consistent minimum height */
+        }
+
+        /* Scan item footer - consistent button positioning */
+        .scan-item-footer {
+            margin-top: auto; /* Push to bottom */
+        }
+
+        .scan-item-actions {
+            flex-shrink: 0; /* Prevent buttons from shrinking */
+        }
+
+        .scan-item-meta {
+            flex: 1;
+            min-width: 0; /* Allow content to shrink */
+            overflow: hidden;
+        }
+
+        .scan-item:hover {
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15) !important;
+            transform: translateY(-4px) !important;
+            border-color: rgba(13, 110, 253, 0.3);
+            cursor: pointer;
+        }
+
+        .scan-item:hover .card-score-ring {
+            transform: scale(1.1);
+            transition: transform var(--duration-normal) var(--easing-bounce);
+        }
+
+        /* Smooth filtering animation */
+        .col {
+            transition: opacity var(--duration-normal) var(--easing-smooth),
+                        transform var(--duration-normal) var(--easing-smooth);
+        }
+
+        .col.filtering-out {
+            opacity: 0;
+            transform: scale(0.95);
+        }
+
+        /* Avatar Circle */
+        .avatar-circle {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        /* Score Badge */
+        .score-badge {
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.75rem;
+            background: #f8f9fa;
+            min-width: 120px;
+        }
+
+        /* ========================================
+           ACCESSIBILITY & UX IMPROVEMENTS
+           ======================================== */
+
+        /* Design Tokens */
+        :root {
+            /* Improved Colors for Accessibility */
+            --color-text-muted: #5a6268; /* Improved contrast: 5.5:1 */
+            --color-text-secondary: #495057; /* Better contrast: 8.5:1 */
+
+            /* Spacing System */
+            --space-xs: 0.25rem;   /* 4px */
+            --space-sm: 0.5rem;    /* 8px */
+            --space-md: 1rem;      /* 16px */
+            --space-lg: 1.5rem;    /* 24px */
+            --space-xl: 2rem;      /* 32px */
+            --space-2xl: 3rem;     /* 48px */
+
+            /* Touch Target Minimum */
+            --touch-target-min: 44px;
+
+            /* Border Radius */
+            --radius-sm: 0.25rem;
+            --radius-md: 0.375rem;
+            --radius-lg: 0.5rem;
+
+            /* Animation System */
+            --duration-fast: 150ms;
+            --duration-normal: 300ms;
+            --duration-slow: 500ms;
+            --easing-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+            --easing-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            --easing-out: cubic-bezier(0.0, 0, 0.2, 1);
+            --easing-in-out: cubic-bezier(0.4, 0, 0.6, 1);
+        }
+
+        /* Respect reduced motion preferences */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Improved Color Contrast for Accessibility */
+        .text-muted {
+            color: var(--color-text-muted) !important;
+        }
+
+        .card-subtitle {
+            color: var(--color-text-secondary) !important;
+        }
+
+        [data-bs-theme="dark"] .text-muted {
+            color: #adb5bd !important;
+        }
+
+        /* Focus Indicators for Keyboard Navigation */
+        *:focus-visible {
+            outline: 3px solid #0d6efd;
+            outline-offset: 2px;
+            border-radius: var(--radius-sm);
+        }
+
+        .btn:focus-visible {
+            outline: 3px solid #0d6efd;
+            outline-offset: 2px;
+            box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.5);
+        }
+
+        [data-bs-theme="dark"] *:focus-visible {
+            outline-color: #6ea8fe;
+        }
+
+        .form-control:focus-visible,
+        .form-select:focus-visible {
+            border-color: #0d6efd;
+            box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+        }
+
+        /* Mobile Touch Targets - Minimum 44x44px */
+        @media (max-width: 768px) {
+            .btn-sm {
+                min-width: var(--touch-target-min);
+                min-height: var(--touch-target-min);
+                padding: 0.5rem;
+                font-size: 1rem;
+            }
+
+            /* Ensure icon buttons are large enough */
+            .view-btn,
+            .delete-btn {
+                min-width: var(--touch-target-min);
+                min-height: var(--touch-target-min);
+                padding: 0.75rem;
+            }
+
+            /* Add spacing between adjacent touch targets */
+            .view-btn + .delete-btn {
+                margin-left: 0.5rem;
+            }
+
+            /* Hamburger menu button */
+            .hamburger-menu {
+                min-width: var(--touch-target-min);
+                min-height: var(--touch-target-min);
+                padding: 0.75rem;
+            }
+
+            /* Navigation links */
+            .sidebar-nav .nav-link {
+                min-height: var(--touch-target-min);
+                padding: 0.75rem 1rem;
+            }
+
+            /* Fix button positioning on mobile - prevent wrapping */
+            .scan-item .card-body > div:last-child {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex-wrap: nowrap !important;
+                gap: 0.5rem;
+            }
+
+            /* Ensure button container doesn't shrink */
+            .scan-item .card-body > div:last-child > div:last-child {
+                flex-shrink: 0;
+                display: flex;
+                gap: 0.5rem;
+            }
+
+            /* Make left content (date + badge) flexible but constrained */
+            .scan-item .card-body > div:last-child > div:first-child {
+                flex: 1;
+                min-width: 0; /* Allow text truncation */
+                overflow: hidden;
+            }
+
+            /* Truncate date text if needed */
+            .scan-item .card-body > div:last-child small {
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+                max-width: 100px;
+                display: inline-block;
+            }
+
+            /* Stack badge below date on very small screens */
+            @media (max-width: 380px) {
+                .scan-item .card-body > div:last-child > div:first-child {
+                    flex-direction: column;
+                    align-items: flex-start;
+                    gap: 0.25rem;
+                }
+            }
+        }
+
+        /* Responsive Form Field Layouts */
+        @media (max-width: 575px) {
+            /* Full-width fields on mobile */
+            .col-6[class*="col-md-"] {
+                flex: 0 0 100%;
+                max-width: 100%;
+            }
+
+            /* Ensure comfortable input sizing */
+            .form-control,
+            .form-select {
+                font-size: 16px; /* Prevents zoom on iOS */
+                padding: 0.75rem;
+            }
+
+            .form-control-lg {
+                font-size: 1.125rem;
+                padding: 0.875rem;
+            }
+        }
+
+        /* Responsive Breakpoints */
+        /* Mobile First approach */
+
+        /* Small phones (320px - 575px) - Base styles */
+        @media (max-width: 575px) {
+            .admin-main {
+                padding: var(--space-md) !important;
+            }
+
+            .container-fluid {
+                padding-inline: var(--space-md);
+            }
+
+            .card {
+                margin-bottom: var(--space-md);
+            }
+
+            .card-body {
+                padding: var(--space-lg);
+            }
+
+            /* Stack buttons vertically */
+            .d-md-flex.justify-content-md-end {
+                flex-direction: column;
+                gap: var(--space-sm);
+            }
+
+            .d-md-flex.justify-content-md-end .btn {
+                width: 100%;
+            }
+        }
+
+        /* Tablets (576px - 767px) */
+        @media (min-width: 576px) and (max-width: 767px) {
+            .admin-main {
+                padding: var(--space-lg) !important;
+            }
+
+            .card-body {
+                padding: var(--space-lg);
+            }
+        }
+
+        /* Small tablets and landscape phones (768px - 991px) */
+        @media (min-width: 768px) {
+            .admin-sidebar {
+                position: fixed;
+                width: 260px;
+                height: 100vh;
+                overflow-y: auto;
+            }
+
+            .admin-main {
+                margin-left: 260px;
+            }
+
+            .hamburger-menu {
+                display: none;
+            }
+        }
+
+        /* Desktop (992px+) */
+        @media (min-width: 992px) {
+            .admin-main .container-fluid {
+                padding: var(--space-xl) 3rem;
+            }
+
+            .card-body {
+                padding: var(--space-xl);
+            }
+        }
+
+        /* Upload Zone Responsive */
+        @media (max-width: 768px) {
+            .upload-zone .upload-label {
+                min-height: 150px;
+                padding: 2rem 1rem;
+            }
+        }
+
+        /* Sidebar Active State Enhancement */
+        .sidebar-nav .nav-link {
+            transition: all var(--duration-fast) var(--easing-smooth),
+                        background-color var(--duration-fast) var(--easing-smooth),
+                        border-color var(--duration-fast) var(--easing-smooth);
+            position: relative;
+        }
+
+        .sidebar-nav .nav-link::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: #0d6efd;
+            transform: scaleY(0);
+            transition: transform var(--duration-normal) var(--easing-bounce);
+        }
+
+        .sidebar-nav .nav-link.active {
+            background: linear-gradient(90deg, rgba(13, 110, 253, 0.1) 0%, transparent 100%);
+            font-weight: 600;
+            padding-left: calc(1rem - 4px); /* Compensate for border */
+        }
+
+        .sidebar-nav .nav-link.active::before {
+            transform: scaleY(1);
+        }
+
+        .sidebar-nav .nav-link:hover:not(.active) {
+            background: rgba(13, 110, 253, 0.05);
+            transform: translateX(2px);
+        }
+
+        /* Consistent Card Styling */
+        .card {
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+            transition: box-shadow var(--duration-normal) var(--easing-smooth),
+                        transform var(--duration-normal) var(--easing-smooth);
+            border-radius: var(--radius-lg);
+        }
+
+        .card:not(.scan-item):hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-elevated {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Card appear animation */
+        .card {
+            animation: scaleIn var(--duration-normal) var(--easing-smooth);
+        }
+
+        /* Loading Screen Accessibility */
+        #loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            backdrop-filter: blur(4px);
+            transition: opacity var(--duration-normal) var(--easing-smooth);
+        }
+
+        #loading-screen.fade-out {
+            opacity: 0;
+        }
+
+        #loading-screen .loading-spinner {
+            animation: scaleIn var(--duration-normal) var(--easing-bounce);
+        }
+
+        [data-bs-theme="dark"] #loading-screen {
+            background: rgba(0, 0, 0, 0.95);
+        }
+
+        /* Spinner pulse animation */
+        .spinner-border {
+            animation: spinner-border 0.75s linear infinite,
+                       pulse 2s var(--easing-smooth) infinite;
+        }
+
+        /* Skip Navigation Link */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: #000;
+            color: #fff;
+            padding: 8px;
+            z-index: 100;
+            text-decoration: none;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        /* Icon Consistency */
+        .icon-inline {
+            margin-inline-end: 0.5rem;
+            vertical-align: middle;
+        }
+
+        /* Improved Button Hierarchy with Animations */
+        .btn {
+            transition: all var(--duration-fast) var(--easing-smooth),
+                        transform var(--duration-fast) var(--easing-out);
+            will-change: transform, box-shadow;
+        }
+
+        .btn-primary {
+            font-weight: 600;
+        }
+
+        .btn-outline-primary {
+            font-weight: 500;
+        }
+
+        .btn-outline-secondary {
+            font-weight: 400;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .btn:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .btn-primary:hover,
+        .btn-primary:focus {
+            box-shadow: 0 4px 12px rgba(13, 110, 253, 0.3);
+        }
+
+        /* Form Controls Smooth Interactions */
+        .form-control,
+        .form-select {
+            transition: border-color var(--duration-fast) var(--easing-smooth),
+                        box-shadow var(--duration-fast) var(--easing-smooth),
+                        background-color var(--duration-fast) var(--easing-smooth);
+        }
+
+        .form-control:hover:not(:disabled),
+        .form-select:hover:not(:disabled) {
+            border-color: #adb5bd;
+        }
+
+        /* Badge Animations */
+        .badge {
+            transition: all var(--duration-fast) var(--easing-smooth);
+        }
+
+        .badge:hover {
+            transform: scale(1.05);
+        }
+
+        /* Mobile-specific improvements */
+        @media (max-width: 767px) {
+            /* Ensure score rings are readable on mobile */
+            .score-ring {
+                width: 120px;
+                height: 120px;
+            }
+
+            .score-ring .score-label {
+                font-size: 1.75rem;
+            }
+
+            /* Better spacing for mobile cards */
+            .scan-item {
+                margin-bottom: var(--space-md);
+            }
+
+            /* Mobile-friendly modal */
+            .modal-dialog {
+                margin: 0.5rem;
+            }
+
+            /* Stack metrics cards on mobile */
+            .row.g-4.row-cols-1.row-cols-md-3 > .col {
+                margin-bottom: var(--space-md);
+            }
+        }
+
+        /* Floating Theme Toggle Button */
+        .btn-theme-toggle {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            z-index: 1030;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            border: 1px solid rgba(0, 0, 0, 0.125);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+            transition: all var(--duration-fast) var(--easing-smooth);
+            padding: 0;
+        }
+
+        .btn-theme-toggle:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            background: #f8f9fa;
+        }
+
+        .btn-theme-toggle:active {
+            transform: translateY(0) scale(0.95);
+        }
+
+        .btn-theme-toggle i {
+            font-size: 1.25rem;
+            transition: transform var(--duration-normal) var(--easing-bounce);
+        }
+
+        .btn-theme-toggle:hover i {
+            transform: rotate(20deg);
+        }
+
+        [data-bs-theme="dark"] .btn-theme-toggle {
+            background: #1f2937;
+            border-color: rgba(255, 255, 255, 0.125);
+            color: #f8fafc;
+        }
+
+        [data-bs-theme="dark"] .btn-theme-toggle:hover {
+            background: #374151;
+        }
+
+        /* Adjust on mobile */
+        @media (max-width: 576px) {
+            .btn-theme-toggle {
+                top: 0.75rem;
+                right: 0.75rem;
+                width: 40px;
+                height: 40px;
+            }
+
+            .btn-theme-toggle i {
+                font-size: 1.1rem;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            .admin-sidebar,
+            .hamburger-menu,
+            .btn-theme-toggle,
+            .admin-footer {
+                display: none !important;
+            }
+
+            .admin-main {
+                margin-left: 0 !important;
+            }
+
+            .card {
+                break-inside: avoid;
+                box-shadow: none;
+                border: 1px solid #dee2e6;
+            }
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
+    
+    <!-- Title -->
+    <title>Dashboard - Modern Bootstrap Admin</title>
+    
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#6366f1">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+
+</head>
+
+<body data-page="dashboard" class="admin-layout">
+    <!-- Skip Navigation Link for Accessibility -->
+    <a href="#main-content" class="skip-link visually-hidden-focusable">
+        Skip to main content
+    </a>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen" style="display: none;" role="status" aria-live="polite" aria-label="Loading content">
+        <div class="loading-spinner">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <p class="visually-hidden">Please wait while we process your request</p>
+        </div>
+    </div>
+
+    <!-- Main Wrapper -->
+    <div class="admin-wrapper" id="admin-wrapper">
+
+        <!-- Floating Theme Toggle -->
+        <button type="button" class="btn btn-theme-toggle" data-theme-toggle aria-label="Toggle theme">
+            <i class="bi bi-sun-fill theme-icon-light"></i>
+            <i class="bi bi-moon-fill theme-icon-dark d-none"></i>
+        </button>
+
+        <!-- Main Content -->
+        <main class="admin-main" id="main-content">
+            <div class="container-fluid p-4 p-lg-5">
+                <div id="dashboard-view" class="view active-view">
+                    <h1 class="h3 mb-4">Dashboard</h1>
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="card text-center">
+                                <div class="card-body">
+                                    <h5 class="card-title">Job Scans</h5>
+                                    <p class="display-4">{{ total_scans }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card text-center">
+                                <div class="card-body">
+                                    <h5 class="card-title">Jobs Applied</h5>
+                                    <p class="display-4">{{ applied_count }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card text-center">
+                                <div class="card-body">
+                                    <h5 class="card-title">Interviews</h5>
+                                    <p class="display-4">{{ interview_count }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card text-center">
+                                <div class="card-body">
+                                    <h5 class="card-title">Average Score</h5>
+                                    <p class="display-4">{{ average_score }}%</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <h5 class="mb-3">All Scans</h5>
+                        <div class="card mb-4">
+                            <div class="card-body">
+                                <div class="row g-3 align-items-end">
+                                    <div class="col-12 col-md-2">
+                                        <button type="button" class="btn btn-primary w-100" data-view="new-scan">
+                                            <i class="bi bi-file-earmark-plus me-2"></i>New Scan
+                                        </button>
+                                    </div>
+                                    <div class="col-12 col-md-4">
+                                        <label for="scan-search" class="form-label">Search</label>
+                                        <input id="scan-search" type="text" class="form-control" placeholder="Search title, company, notes, link...">
+                                    </div>
+                                    <div class="col-12 col-md-3">
+                                        <label for="scan-status-filter" class="form-label">Status</label>
+                                        <select id="scan-status-filter" class="form-select">
+                                            <option value="">All statuses</option>
+                                            <option value="Applied">Applied</option>
+                                            <option value="Under Review">Under Review</option>
+                                            <option value="Interview">Interview</option>
+                                            <option value="Offered">Offered</option>
+                                            <option value="Rejected">Rejected</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-12 col-md-3">
+                                        <label for="scan-type-filter" class="form-label">Job Type</label>
+                                        <select id="scan-type-filter" class="form-select">
+                                            <option value="">All types</option>
+                                            <option value="Full-time">Full-time</option>
+                                            <option value="Part-time">Part-time</option>
+                                            <option value="Contract">Contract</option>
+                                            <option value="Internship">Internship</option>
+                                            <option value="Temporary">Temporary</option>
+                                            <option value="Remote">Remote</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="history-list-full" class="row g-3 row-cols-1 row-cols-md-2 row-cols-xl-3">
+                            {% for scan in all_scans %}
+                                <div class="col">
+                                    {% include 'scan_item.html' %}
+                                </div>
+                            {% else %}
+                                <div class="col-12">
+                                    <p class="text-muted mb-0">No scans yet. Run your first analysis to populate this view.</p>
+                                </div>
+                            {% endfor %}
+                        </div>
+                        <p id="history-empty-filter" class="text-muted d-none">No scans match your filters.</p>
+                    </div>
+                </div>
+
+                <div id="new-scan-view" class="view">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h1 class="h3 mb-0">New Resume Analysis</h1>
+                        <button type="button" class="btn btn-outline-secondary" data-view="dashboard">
+                            <i class="bi bi-arrow-left me-2"></i>Back
+                        </button>
+                    </div>
+
+                    <!-- Progress Indicator -->
+                    <div class="progress mb-4" style="height: 4px;">
+                        <div id="form-progress" class="progress-bar" role="progressbar" style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+
+                    <form id="ats-form" action="/analyze" method="POST" enctype="multipart/form-data" class="needs-validation" novalidate aria-labelledby="new-scan-heading">
+                        <input type="hidden" id="scan_id" name="scan_id" value="">
+                        <input type="hidden" id="update_scan" name="update_scan" value="">
+
+                        <!-- Step 1: Job Information -->
+                        <div class="card mb-4">
+                            <div class="card-header bg-transparent">
+                                <h5 class="mb-0">
+                                    <i class="bi bi-briefcase me-2 text-primary"></i>
+                                    Job Information
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row g-3">
+                                    <div class="col-12 col-md-6">
+                                        <label for="job_title" class="form-label">
+                                            Job Title <span class="text-danger">*</span>
+                                        </label>
+                                        <input type="text"
+                                               id="job_title"
+                                               name="job_title"
+                                               class="form-control form-control-lg"
+                                               placeholder="e.g., Senior Software Engineer"
+                                               value=""
+                                               required
+                                               aria-describedby="job-title-help">
+                                        <div id="job-title-help" class="form-text">Enter the exact job title from the posting</div>
+                                        <div class="invalid-feedback">Please enter a job title</div>
+                                    </div>
+                                    <div class="col-12 col-md-6">
+                                        <label for="company" class="form-label">
+                                            Company <span class="text-danger">*</span>
+                                        </label>
+                                        <input type="text"
+                                               id="company"
+                                               name="company"
+                                               class="form-control form-control-lg"
+                                               placeholder="e.g., Tech Corp Inc."
+                                               value=""
+                                               required
+                                               aria-describedby="company-help">
+                                        <div id="company-help" class="form-text">Company name</div>
+                                        <div class="invalid-feedback">Please enter a company name</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 1b: Tracking Details -->
+                        <div class="card mb-4">
+                            <div class="card-header bg-transparent">
+                                <h5 class="mb-0">
+                                    <i class="bi bi-kanban me-2 text-primary"></i>
+                                    Tracking Details
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row g-3">
+                                    <div class="col-12 col-md-6">
+                                        <label for="job_link" class="form-label">Job Link</label>
+                                        <input type="url"
+                                               id="job_link"
+                                               name="job_link"
+                                               class="form-control"
+                                               placeholder="https://company.com/jobs/123">
+                                    </div>
+                                    <div class="col-12 col-md-3">
+                                        <label for="date_applied" class="form-label">Date Applied</label>
+                                        <input type="date" id="date_applied" name="date_applied" class="form-control">
+                                    </div>
+                                    <div class="col-12 col-md-3">
+                                        <label for="response_date" class="form-label">Response Date</label>
+                                        <input type="date" id="response_date" name="response_date" class="form-control">
+                                    </div>
+                                    <div class="col-12 col-md-4">
+                                        <label for="job_type" class="form-label">Job Type</label>
+                                        <select id="job_type" name="job_type" class="form-select">
+                                            <option value="">Select type</option>
+                                            <option value="Full-time">Full-time</option>
+                                            <option value="Part-time">Part-time</option>
+                                            <option value="Contract">Contract</option>
+                                            <option value="Internship">Internship</option>
+                                            <option value="Temporary">Temporary</option>
+                                            <option value="Remote">Remote</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-12 col-md-4">
+                                        <label for="salary_amount" class="form-label">Salary Amount</label>
+                                        <input type="text" id="salary_amount" name="salary_amount" class="form-control" placeholder="e.g., 120000">
+                                    </div>
+                                    <div class="col-12 col-sm-6 col-md-2">
+                                        <label for="salary_currency" class="form-label">Currency</label>
+                                        <select id="salary_currency" name="salary_currency" class="form-select">
+                                            <option value="">Currency</option>
+                                            <option value="USD">USD</option>
+                                            <option value="EUR">EUR</option>
+                                            <option value="GBP">GBP</option>
+                                            <option value="AED">AED</option>
+                                            <option value="SAR">SAR</option>
+                                            <option value="INR">INR</option>
+                                            <option value="PKR">PKR</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-12 col-sm-6 col-md-2">
+                                        <label for="salary_period" class="form-label">Period</label>
+                                        <select id="salary_period" name="salary_period" class="form-select">
+                                            <option value="">Period</option>
+                                            <option value="monthly">Monthly</option>
+                                            <option value="annually">Annually</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-12 col-md-4">
+                                        <label for="location" class="form-label">Location / Country</label>
+                                        <input type="text" id="location" name="location" class="form-control" placeholder="e.g., Dubai, UAE">
+                                    </div>
+                                    <div class="col-12 col-md-4">
+                                        <label for="status" class="form-label">Application Status</label>
+                                        <select id="status" name="status" class="form-select">
+                                            <option value="Applied">Applied</option>
+                                            <option value="Under Review">Under Review</option>
+                                            <option value="Interview">Interview</option>
+                                            <option value="Offered">Offered</option>
+                                            <option value="Rejected">Rejected</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-12 col-md-8">
+                                        <label for="notes" class="form-label">Additional Notes</label>
+                                        <textarea id="notes" name="notes" rows="3" class="form-control" placeholder="Add any notes about this application..."></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Job Description -->
+                        <div class="card mb-4">
+                            <div class="card-header bg-transparent">
+                                <h5 class="mb-0">
+                                    <i class="bi bi-file-text me-2 text-primary"></i>
+                                    Job Description
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <label for="job_description" class="form-label">
+                                    Full Job Description <span class="text-danger">*</span>
+                                </label>
+                                <textarea id="job_description"
+                                          name="job_description"
+                                          rows="10"
+                                          class="form-control"
+                                          placeholder="Paste the complete job description here, including required skills, qualifications, and responsibilities..."
+                                          required
+                                          aria-describedby="jd-help"></textarea>
+                                <div id="jd-help" class="form-text">
+                                    <i class="bi bi-info-circle me-1"></i>
+                                    Tip: Include all requirements and skills for better analysis
+                                </div>
+                                <div class="invalid-feedback">Please enter the job description</div>
+                                <div class="mt-2">
+                                    <small class="text-muted">
+                                        <span id="jd-word-count">0</span> words
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Resume Upload -->
+                        <div class="card mb-4">
+                            <div class="card-header bg-transparent">
+                                <h5 class="mb-0">
+                                    <i class="bi bi-cloud-upload me-2 text-primary"></i>
+                                    Upload Your Resume
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <label for="resume" class="form-label">
+                                    Resume File <span class="text-muted">(PDF, DOCX, or TXT - Max 5MB)</span>
+                                </label>
+
+                                <!-- Enhanced File Upload Zone -->
+                                <div class="upload-zone position-relative">
+                                    <input type="file"
+                                           id="resume"
+                                           name="resume"
+                                           accept=".pdf,.docx,.txt"
+                                           class="form-control d-none">
+
+                                    <label for="resume" class="upload-label w-100 border rounded-3 p-4 text-center cursor-pointer">
+                                        <div class="upload-content">
+                                            <i class="bi bi-cloud-arrow-up display-4 text-primary mb-3 d-block"></i>
+                                            <h6 class="mb-2">Drag & drop your resume here</h6>
+                                            <p class="text-muted mb-2">or</p>
+                                            <span class="btn btn-outline-primary">
+                                                <i class="bi bi-folder2-open me-2"></i>Browse Files
+                                            </span>
+                                            <p class="text-muted mt-3 small mb-0">Supported formats: PDF, DOCX, TXT (Max 5MB)</p>
+                                        </div>
+                                    </label>
+                                </div>
+
+                                <!-- File preview will be inserted here by JavaScript -->
+                                <div class="mt-4">
+                                    <label for="resume_text_input" class="form-label">
+                                        Or paste resume text <span class="text-muted">(optional)</span>
+                                    </label>
+                                    <textarea id="resume_text_input"
+                                              name="resume_text"
+                                              rows="8"
+                                              class="form-control"
+                                              placeholder="Paste resume text here if you don't want to upload a file."></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <button type="button" class="btn btn-outline-primary btn-lg" id="save-tracking">
+                                <i class="bi bi-save me-2"></i>
+                                Save Tracking Details
+                            </button>
+                            <button type="button" class="btn btn-outline-secondary btn-lg" id="reset-form">
+                                <i class="bi bi-arrow-counterclockwise me-2"></i>
+                                Reset Form
+                            </button>
+                            <button type="submit" class="btn btn-primary btn-lg px-5">
+                                <i class="bi bi-send me-2"></i>
+                                Analyze Resume
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Results Section -->
+                    <div id="results" class="d-none mt-5" role="region" aria-live="polite" aria-label="Analysis results">
+                        <hr class="my-5">
+
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h2 class="h3 mb-0">Analysis Results</h2>
+                        </div>
+
+                        <div class="row g-4 row-cols-1 row-cols-md-3">
+                            <!-- ATS Score -->
+                            <div class="col">
+                                <div class="card h-100 text-center shadow-sm">
+                                    <div class="card-body d-flex flex-column justify-content-center p-4">
+                                        <h5 class="card-title mb-3">
+                                            <i class="bi bi-robot me-2 text-primary"></i>
+                                            ATS Score
+                                        </h5>
+                                        <div id="ats_score_circle" class="score-ring" data-progress="0" aria-label="ATS score 0%">
+                                            <svg viewBox="0 0 120 120" role="img" aria-hidden="true">
+                                                <circle cx="60" cy="60" r="48" fill="none" stroke="#e9ecef" stroke-width="14" stroke-linecap="round"></circle>
+                                                <circle class="score-progress" cx="60" cy="60" r="48" fill="none" stroke="#dc3545" stroke-width="14" stroke-linecap="round"></circle>
+                                            </svg>
+                                            <div id="ats_score" class="score-label">0%<span class="visually-hidden"> ATS compatibility score</span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Eligibility Score -->
+                            <div class="col">
+                                <div class="card h-100 text-center shadow-sm">
+                                    <div class="card-body d-flex flex-column justify-content-center p-4">
+                                        <h5 class="card-title mb-3">
+                                            <i class="bi bi-person-check-fill me-2 text-success"></i>
+                                            Eligibility Score
+                                        </h5>
+                                        <div id="eligibility_score_circle" class="score-ring" data-progress="0" aria-label="Eligibility score 0%">
+                                            <svg viewBox="0 0 120 120" role="img" aria-hidden="true">
+                                                <circle cx="60" cy="60" r="48" fill="none" stroke="#e9ecef" stroke-width="14" stroke-linecap="round"></circle>
+                                                <circle class="score-progress" cx="60" cy="60" r="48" fill="none" stroke="#dc3545" stroke-width="14" stroke-linecap="round"></circle>
+                                            </svg>
+                                            <div id="eligibility_score" class="score-label">0%<span class="visually-hidden"> job eligibility score</span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Parsing Score -->
+                            <div class="col">
+                                <div class="card h-100 text-center shadow-sm">
+                                    <div class="card-body d-flex flex-column justify-content-center p-4">
+                                        <h5 class="card-title mb-3">
+                                            <i class="bi bi-file-earmark-text me-2 text-warning"></i>
+                                            Parsing Score
+                                        </h5>
+                                        <div id="parsing_score_circle" class="score-ring" data-progress="0" aria-label="Parsing score 0%">
+                                            <svg viewBox="0 0 120 120" role="img" aria-hidden="true">
+                                                <circle cx="60" cy="60" r="48" fill="none" stroke="#e9ecef" stroke-width="14" stroke-linecap="round"></circle>
+                                                <circle class="score-progress" cx="60" cy="60" r="48" fill="none" stroke="#dc3545" stroke-width="14" stroke-linecap="round"></circle>
+                                            </svg>
+                                            <div id="parsing_score" class="score-label">0%<span class="visually-hidden"> resume parsing quality score</span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card mt-4 shadow-sm">
+                            <div class="card-body p-4">
+                                <h5 class="card-title mb-3">
+                                    <i class="bi bi-check-circle-fill me-2 text-info"></i>
+                                    Verdict
+                                </h5>
+                                <h4 id="verdict" class="mb-3"></h4>
+                                <p id="verdict_reason"></p>
+                            </div>
+                        </div>
+
+                        <!-- Missing Skills -->
+                        <div class="card mt-4 shadow-sm">
+                            <div class="card-body p-4">
+                                <h5 class="card-title mb-4">
+                                    <i class="bi bi-tools me-2 text-warning"></i>
+                                    Areas for Improvement
+                                </h5>
+                                <div class="row g-4">
+                                    <div class="col-12 col-md-4">
+                                        <h6 class="mb-3 pb-2 border-bottom">
+                                            <i class="bi bi-code-slash me-2"></i>
+                                            Missing Technical Skills
+                                        </h6>
+                                        <ul id="missing_technical_skills" class="list-group list-group-flush">
+                                            <!-- Populated by JavaScript -->
+                                        </ul>
+                                    </div>
+                                    <div class="col-12 col-md-4">
+                                        <h6 class="mb-3 pb-2 border-bottom">
+                                            <i class="bi bi-tools me-2"></i>
+                                            Missing Hard Skills
+                                        </h6>
+                                        <ul id="missing_hard_skills" class="list-group list-group-flush">
+                                            <!-- Populated by JavaScript -->
+                                        </ul>
+                                    </div>
+                                    <div class="col-12 col-md-4">
+                                        <h6 class="mb-3 pb-2 border-bottom">
+                                            <i class="bi bi-people me-2"></i>
+                                            Missing Soft Skills
+                                        </h6>
+                                        <ul id="missing_soft_skills" class="list-group list-group-flush">
+                                            <!-- Populated by JavaScript -->
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Resume Improvement Plan -->
+                        <div class="card mt-4 shadow-sm">
+                            <div class="card-body p-4">
+                                <h5 class="card-title mb-3">
+                                    <i class="bi bi-lightbulb-fill me-2 text-warning"></i>
+                                    Resume Improvement Plan
+                                </h5>
+                                <div class="row g-4">
+                                    <div class="col-12 col-md-6">
+                                        <h6><i class="bi bi-check-lg me-2"></i>Priority Additions:</h6>
+                                        <ul id="priority_additions" class="list-group list-group-flush"></ul>
+                                    </div>
+                                    <div class="col-12 col-md-6">
+                                        <h6><i class="bi bi-pencil-fill me-2"></i>Resume Edits:</h6>
+                                        <ul id="resume_edits" class="list-group list-group-flush"></ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Keyword Analysis & Document Editors -->
+                        <div class="card mt-4 shadow-sm">
+                            <div class="card-header bg-transparent">
+                                <ul class="nav nav-tabs card-header-tabs" role="tablist">
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link active" id="keywords-tab" data-bs-toggle="tab" data-bs-target="#keywords" type="button" role="tab" aria-controls="keywords" aria-selected="true">
+                                            <i class="bi bi-key me-2"></i>Keyword Analysis
+                                        </button>
+                                    </li>
+                                    
+                                </ul>
+                            </div>
+                            <div class="card-body p-4">
+                                <div class="tab-content">
+                                    <!-- Keywords Tab -->
+                                    <div class="tab-pane fade show active" id="keywords" role="tabpanel" aria-labelledby="keywords-tab">
+                                        <div class="row">
+                                            <div class="col-12 mb-4">
+                                                <h6 class="mb-3">Top Matching Keywords</h6>
+                                                <div id="matching-keywords" class="d-flex flex-wrap gap-2">
+                                                    <!-- Tags added by JavaScript -->
+                                                    <span class="text-muted">Keywords will appear here after analysis</span>
+                                                </div>
+                                                <hr class="my-3">
+                                                <h6 class="mb-3 text-danger">Missing Critical Keywords</h6>
+                                                <div id="missing-keywords" class="d-flex flex-wrap gap-2">
+                                                    <!-- Tags added by JavaScript -->
+                                                    <span class="text-muted">Missing keywords will appear here after analysis</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        <footer class="admin-footer">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-12 text-center">
+                        <p class="text-muted mb-1">Open source • Free • Built for jobs in 2026</p>
+                        <a class="text-muted" href="https://www.linkedin.com/in/hasan-ahmedk/" target="_blank" rel="noopener">LinkedIn</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+        </div> <!-- /.admin-wrapper -->
+    </div>
+
+    <!-- Toast Container -->
+    <div aria-live="polite" aria-atomic="true" class="position-fixed top-0 end-0 p-3" style="z-index: 11">
+        <div id="toast-container"></div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="{{ url_for('static', filename='scripts/main.js') }}"></script>
+
+    <!-- Simple Navigation Script (Fallback) -->
+    <script>
+        console.log('🔧 Loading simple navigation...');
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const viewLinks = document.querySelectorAll('[data-view]');
+            const views = document.querySelectorAll('.view');
+
+            console.log(`📍 Found ${viewLinks.length} links and ${views.length} views`);
+
+            viewLinks.forEach(function(link) {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const viewName = link.getAttribute('data-view');
+                    console.log(`👆 Clicked: ${viewName}`);
+
+                    // Hide all views
+                    views.forEach(function(view) {
+                        view.classList.remove('active-view');
+                        console.log(`  Hide: ${view.id}`);
+                    });
+
+                    // Show selected view
+                    const targetView = document.getElementById(viewName + '-view');
+                    if (targetView) {
+                        targetView.classList.add('active-view');
+                        console.log(`  ✅ Show: ${targetView.id}`);
+                    }
+
+                    // Update active link
+                    viewLinks.forEach(function(l) {
+                        l.classList.remove('active');
+                    });
+                    link.classList.add('active');
+                });
+            });
+
+            console.log('✅ Simple navigation ready');
+        });
+
+        const form = document.getElementById('ats-form');
+        if (form) {
+            form.addEventListener('submit', async function(event) {
+                event.preventDefault();
+
+                if (window.AdminApp?.atsFormHandler) {
+                    return;
+                }
+
+                const formData = new FormData(form);
+                const loadingScreen = document.getElementById('loading-screen');
+                if (loadingScreen) {
+                    loadingScreen.style.display = 'flex';
+                    loadingScreen.classList.remove('fade-out');
+                    // Trigger reflow for animation
+                    loadingScreen.offsetHeight;
+                }
+
+                try {
+                    const response = await fetch('/analyze', {
+                        method: 'POST',
+                        body: formData
+                    });
+
+                    if (!response.ok) {
+                        const errorData = await response.json().catch(() => ({}));
+                        throw new Error(errorData.error || `HTTP error! status: ${response.status}`);
+                    }
+
+                    const results = await response.json();
+                    const resultsContainer = document.getElementById('results');
+                    if (resultsContainer) {
+                        resultsContainer.classList.remove('d-none', 'hidden');
+                        resultsContainer.style.display = 'block';
+                    }
+
+                    if (window.AdminApp?.populateResults) {
+                        window.AdminApp.populateResults(results);
+                    } else {
+                        const analysis = results.analysis || results || {};
+                        const atsScore = document.getElementById('ats_score');
+                        const eligibilityScore = document.getElementById('eligibility_score');
+                        const parsingScore = document.getElementById('parsing_score');
+                        const parsingNotesSummary = document.getElementById('parsing_notes_summary');
+                        const atsCircle = document.getElementById('ats_score_circle');
+                        const eligibilityCircle = document.getElementById('eligibility_score_circle');
+                        const parsingCircle = document.getElementById('parsing_score_circle');
+                        const verdict = document.getElementById('verdict');
+                        const verdictReason = document.getElementById('verdict_reason');
+                        const resumeTextInput = document.getElementById('resume_text_input');
+                        const parsingNotes = document.getElementById('parsing_notes');
+
+                        const atsValue = Number(analysis.ats_score ?? 0);
+                        const eligibilityValue = Number(analysis.eligibility_score ?? 0);
+                        const parsingValue = Number(analysis.parsing_score ?? 0);
+                        const setCircle = (circle, value) => {
+                            if (!circle) return;
+                            const progress = circle.querySelector('.score-progress');
+                            const label = circle.querySelector('.score-label');
+                            if (!progress || !label) return;
+                            const color = value >= 80 ? '#198754' : value >= 70 ? '#ffc107' : '#dc3545';
+                            const radius = 48;
+                            const circumference = 2 * Math.PI * radius;
+                            const offset = circumference - (value / 100) * circumference;
+                            progress.style.stroke = color;
+                            progress.style.strokeDasharray = `${circumference}`;
+                            progress.style.strokeDashoffset = `${circumference}`;
+                            progress.style.transition = 'stroke-dashoffset 600ms ease';
+                            requestAnimationFrame(() => {
+                                progress.style.strokeDashoffset = `${offset}`;
+                            });
+                            label.textContent = `${value}%`;
+                            circle.setAttribute('aria-label', `Score ${value}%`);
+                        };
+
+                        const scanIdField = document.getElementById('scan_id');
+
+                        if (atsScore) atsScore.textContent = `${atsValue}%`;
+                        if (eligibilityScore) eligibilityScore.textContent = `${eligibilityValue}%`;
+                        if (parsingScore) parsingScore.textContent = `${parsingValue}%`;
+                        if (parsingNotesSummary) parsingNotesSummary.textContent = analysis.parsing_notes || '';
+                        setCircle(atsCircle, atsValue);
+                        setCircle(eligibilityCircle, eligibilityValue);
+                        setCircle(parsingCircle, parsingValue);
+                        if (verdict) verdict.textContent = analysis.verdict || 'N/A';
+                        if (verdictReason) verdictReason.textContent = analysis.verdict_reason || '';
+                        if (resumeTextInput) resumeTextInput.value = results.resume_text || '';
+                        if (scanIdField && results.scan_id) scanIdField.value = results.scan_id;
+                        if (parsingNotes) {
+                            parsingNotes.textContent = analysis.parsing_notes || '';
+                            parsingNotes.classList.toggle('d-none', parsingValue >= 80);
+                        }
+                    }
+                } catch (error) {
+                    alert('Error: ' + error.message);
+                } finally {
+                    if (loadingScreen) {
+                        // Smooth fade out
+                        loadingScreen.classList.add('fade-out');
+                        setTimeout(() => {
+                            loadingScreen.style.display = 'none';
+                        }, 300); // Match transition duration
+                    }
+                }
+            });
+        }
+
+        // Initialize card score rings with smooth animation
+        function initializeCardScoreRings() {
+            const cardScoreRings = document.querySelectorAll('.card-score-ring');
+
+            cardScoreRings.forEach((ring, index) => {
+                const score = parseInt(ring.getAttribute('data-score') || 0);
+                const progressCircle = ring.querySelector('.card-score-progress');
+
+                if (!progressCircle) return;
+
+                // Set color level based on score
+                let scoreLevel = 'low';
+                if (score >= 80) {
+                    scoreLevel = 'high';
+                } else if (score >= 70) {
+                    scoreLevel = 'medium';
+                }
+                ring.setAttribute('data-score-level', scoreLevel);
+
+                // Calculate progress
+                const radius = 48;
+                const circumference = 2 * Math.PI * radius;
+                const offset = circumference - (score / 100) * circumference;
+
+                // Stagger animation for each ring
+                setTimeout(() => {
+                    requestAnimationFrame(() => {
+                        progressCircle.style.strokeDashoffset = offset;
+                    });
+                }, index * 50); // 50ms stagger for smooth cascading effect
+            });
+        }
+
+        // Run on page load
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initializeCardScoreRings);
+        } else {
+            initializeCardScoreRings();
+        }
+
+        // Re-initialize when new cards are added dynamically
+        const observer = new MutationObserver(() => {
+            initializeCardScoreRings();
+        });
+
+        const historyList = document.getElementById('history-list-full');
+        if (historyList) {
+            observer.observe(historyList, { childList: true, subtree: true });
+        }
+
+    </script>
+</body>
+</html>

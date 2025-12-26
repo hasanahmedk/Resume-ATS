@@ -1,0 +1,5 @@
+OPENROUTER_API_KEY = "Enter Your Key"
+OPENROUTER_MODEL = "tngtech/deepseek-r1t2-chimera:free"
+OPENROUTER_API_BASE = "https://openrouter.ai/api/v1"
+HTTP_REFERER = "http://localhost:5000"
+X_TITLE = "ATS Resume Scanner"

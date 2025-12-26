@@ -1,0 +1,469 @@
+// ==========================================================================
+// ATS-Specific Styles
+// ==========================================================================
+
+// Upload Zone Styling
+.upload-zone {
+  .upload-label {
+    border: 2px dashed var(--bs-border-color);
+    background: var(--bs-light);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &:hover {
+      border-color: var(--bs-primary);
+      background: rgba(var(--bs-primary-rgb), 0.05);
+    }
+
+    &.dragover {
+      border-color: var(--bs-primary);
+      background: rgba(var(--bs-primary-rgb), 0.1);
+      transform: scale(1.02);
+    }
+  }
+}
+
+// File Preview Styling
+.file-preview {
+  animation: slideInUp 0.3s ease;
+  border-left: 3px solid var(--bs-success);
+}
+
+// Results Section
+#results {
+  animation: fadeInUp 0.5s ease;
+}
+
+// Score Container with Circular Progress
+.score-container {
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 8px solid var(--bs-light);
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 8px solid transparent;
+    border-top-color: var(--bs-primary);
+    animation: rotate 1.5s linear infinite;
+  }
+}
+
+// Skill List Items
+#hard-skills,
+#soft-skills {
+  max-height: 300px;
+  overflow-y: auto;
+
+  .list-group-item {
+    border-left: 3px solid transparent;
+    transition: all 0.2s ease;
+
+    &:hover {
+      border-left-color: var(--bs-primary);
+      background: var(--bs-light);
+    }
+  }
+}
+
+// Keyword Tags
+.keyword-tag {
+  display: inline-block;
+  padding: 0.375rem 0.75rem;
+  border-radius: 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  background: var(--bs-light);
+  border: 1px solid var(--bs-border-color);
+  transition: all 0.2s ease;
+
+  &.match {
+    background: rgba(var(--bs-success-rgb), 0.1);
+    border-color: var(--bs-success);
+    color: var(--bs-success);
+  }
+
+  &.missing {
+    background: rgba(var(--bs-danger-rgb), 0.1);
+    border-color: var(--bs-danger);
+    color: var(--bs-danger);
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+}
+
+// Progress Bar Animation
+#form-progress {
+  transition: width 0.3s ease;
+}
+
+// Scan Item Card Enhancements
+.scan-item {
+  transition: all 0.3s ease;
+  border-left: 4px solid transparent;
+
+  &:hover {
+    border-left-color: var(--bs-primary);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transform: translateX(4px);
+  }
+
+  .card-title {
+    color: var(--bs-heading-color);
+    font-weight: 600;
+  }
+
+  .badge-score {
+    font-size: 1.25rem;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+  }
+}
+
+// Score Color Coding
+.score-excellent {
+  color: var(--bs-success) !important;
+}
+
+.score-good {
+  color: var(--bs-info) !important;
+}
+
+.score-fair {
+  color: var(--bs-warning) !important;
+}
+
+.score-poor {
+  color: var(--bs-danger) !important;
+}
+
+// Avatar Circle for Scan Items
+.avatar-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+
+// Score Badge
+.score-badge {
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.75rem;
+  background: var(--bs-light);
+  min-width: 120px;
+}
+
+// Typography Hierarchy
+.view {
+  h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--bs-heading-color);
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.025em;
+
+    @media (min-width: 768px) {
+      font-size: 2.25rem;
+    }
+  }
+
+  h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+
+    @media (min-width: 768px) {
+      font-size: 1.875rem;
+    }
+  }
+}
+
+// Stat/Metric Text
+.display-1 {
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+// Card Titles
+.card-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--bs-heading-color);
+  margin-bottom: 1rem;
+
+  i {
+    opacity: 0.8;
+  }
+}
+
+// Form Labels
+.form-label {
+  font-weight: 600;
+  color: var(--bs-heading-color);
+  margin-bottom: 0.5rem;
+  font-size: 0.9375rem;
+
+  .text-danger {
+    font-weight: 700;
+  }
+}
+
+// Help Text
+.form-text {
+  font-size: 0.875rem;
+  color: var(--bs-secondary);
+  margin-top: 0.375rem;
+
+  i {
+    opacity: 0.7;
+  }
+}
+
+// Enhanced focus states
+*:focus-visible {
+  outline: 2px solid var(--bs-primary);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+// Button focus states
+.btn:focus-visible {
+  outline: 2px solid var(--bs-primary);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 0.25rem rgba(var(--bs-primary-rgb), 0.5);
+}
+
+// Form control focus
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--bs-primary);
+  box-shadow: 0 0 0 0.25rem rgba(var(--bs-primary-rgb), 0.25);
+  outline: none;
+}
+
+// Skip to main content link
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: var(--bs-primary);
+  color: white;
+  padding: 8px;
+  text-decoration: none;
+  z-index: 10000;
+
+  &:focus {
+    top: 0;
+  }
+}
+
+// Ensure text contrast
+.text-muted {
+  color: #6c757d !important; // WCAG AA compliant
+}
+
+// Skeleton loader styles
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--bs-gray-200) 0%,
+    var(--bs-gray-300) 50%,
+    var(--bs-gray-200) 100%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s ease-in-out infinite;
+  border-radius: var(--bs-border-radius);
+}
+
+.skeleton-text {
+  height: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.skeleton-circle {
+  border-radius: 50%;
+}
+
+// Responsive Adjustments
+@media (max-width: 768px) {
+  .upload-zone .upload-label {
+    min-height: 150px;
+    padding: 2rem 1rem;
+
+    .display-4 {
+      font-size: 2.5rem;
+    }
+
+    h6 {
+      font-size: 0.9rem;
+    }
+  }
+
+  .score-container {
+    width: 140px !important;
+    height: 140px !important;
+  }
+
+  #score {
+    font-size: 2rem !important;
+  }
+
+  .card-body {
+    padding: 1rem !important;
+  }
+
+  .btn-lg {
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .admin-main {
+    padding: 1rem !important;
+  }
+
+  .view h1,
+  .view h2 {
+    font-size: 1.5rem;
+  }
+
+  .btn-group {
+    flex-direction: column;
+    width: 100%;
+
+    .btn {
+      border-radius: var(--bs-border-radius) !important;
+      margin-bottom: 0.5rem;
+    }
+  }
+}
+
+// Animations
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes skeleton-loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+// Dark mode adjustments
+[data-bs-theme="dark"] {
+  .upload-zone .upload-label {
+    background: rgba(var(--bs-dark-rgb), 0.5);
+    border-color: var(--bs-gray-700);
+
+    &:hover {
+      background: rgba(var(--bs-primary-rgb), 0.1);
+    }
+  }
+
+  .file-preview {
+    background: rgba(var(--bs-dark-rgb), 0.3) !important;
+  }
+
+  .keyword-tag {
+    background: rgba(var(--bs-light-rgb), 0.1);
+  }
+}
+
+// View transitions
+.view {
+  display: none;
+
+  &.active-view {
+    display: block;
+    animation: fadeIn 0.3s ease;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+// Hidden class
+.hidden {
+  display: none !important;
+}
+
+// High contrast mode support
+@media (prefers-contrast: high) {
+  .card {
+    border: 2px solid var(--bs-border-color);
+  }
+
+  .btn {
+    border-width: 2px;
+  }
+}
+
+// Reduced motion support
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

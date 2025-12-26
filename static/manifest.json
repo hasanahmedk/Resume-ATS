@@ -1,0 +1,8 @@
+{
+  "name": "ATS Resume Scanner",
+  "short_name": "ATS Scanner",
+  "start_url": "/dashboard",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0d6efd"
+}

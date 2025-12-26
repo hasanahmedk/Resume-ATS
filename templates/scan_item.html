@@ -1,0 +1,72 @@
+<div class="card scan-item mb-3"
+     data-scan-id="{{ scan.id }}"
+     data-status="{{ scan.status | e }}"
+     data-job-type="{{ (scan.job_type or '') | e }}"
+     data-location="{{ (scan.location or '') | e }}"
+     data-search="{{ (scan.job_title ~ ' ' ~ scan.company ~ ' ' ~ (scan.location or '') ~ ' ' ~ (scan.notes or '') ~ ' ' ~ (scan.job_link or '') ~ ' ' ~ (scan.salary_display or scan.salary or '')) | e }}">
+    <div class="card-body">
+        {% set score_class = 'bg-danger' %}
+        {% if scan.score is not none and scan.score >= 80 %}
+            {% set score_class = 'bg-success' %}
+        {% elif scan.score is not none and scan.score >= 70 %}
+            {% set score_class = 'bg-warning text-dark' %}
+        {% endif %}
+
+        <div class="d-flex justify-content-between align-items-start mb-3">
+            <div class="flex-grow-1 me-3">
+                <h6 class="card-title mb-1">{{ scan.job_title }}</h6>
+                <p class="card-subtitle text-muted small mb-1">{{ scan.company }}</p>
+                <p class="card-subtitle text-muted small mb-0" style="min-height: 1.25rem;">
+                    {% if scan.salary_display %}
+                        {{ scan.salary_display }}
+                    {% elif scan.salary %}
+                        {{ scan.salary }}
+                    {% else %}
+                        &nbsp;
+                    {% endif %}
+                </p>
+                {% if scan.date_applied %}
+                    <p class="card-subtitle text-muted small mb-0">Applied: {{ scan.date_applied }}</p>
+                {% endif %}
+                {% if scan.location %}
+                    <p class="card-subtitle text-muted small mb-0">{{ scan.location }}</p>
+                {% endif %}
+            </div>
+            <div class="card-score-ring flex-shrink-0" data-score="{{ scan.score }}" aria-label="Score {{ scan.score }}%">
+                <svg viewBox="0 0 120 120" role="img">
+                    <circle cx="60" cy="60" r="48" fill="none" stroke="#e9ecef" stroke-width="14" stroke-linecap="round"></circle>
+                    <circle class="card-score-progress" cx="60" cy="60" r="48" fill="none" stroke="#dc3545" stroke-width="14" stroke-linecap="round"></circle>
+                </svg>
+                <div class="card-score-label">{{ scan.score }}%</div>
+            </div>
+        </div>
+        {% set status_class = 'bg-primary' %}
+        {% if scan.status == 'Under Review' %}
+            {% set status_class = 'bg-info text-dark' %}
+        {% elif scan.status == 'Interview' %}
+            {% set status_class = 'bg-warning text-dark' %}
+        {% elif scan.status == 'Offered' %}
+            {% set status_class = 'bg-success' %}
+        {% elif scan.status == 'Rejected' %}
+            {% set status_class = 'bg-danger' %}
+        {% endif %}
+
+        <div class="d-flex justify-content-between align-items-center gap-2 scan-item-footer">
+            <div class="d-flex align-items-center gap-2 scan-item-meta">
+                <small class="text-muted text-nowrap">{{ scan.timestamp.split(' ')[0] }}</small>
+                <span class="badge {{ status_class }}">{{ scan.status }}</span>
+            </div>
+            <div class="d-flex gap-2 scan-item-actions">
+                <button class="btn btn-sm btn-light view-btn" data-scan-id="{{ scan.id }}" aria-label="View details for {{ scan.job_title }} at {{ scan.company }}">
+                    <i class="bi bi-eye" aria-hidden="true"></i>
+                    <span class="visually-hidden">View</span>
+                </button>
+                <button class="btn btn-sm btn-light delete-btn" data-scan-id="{{ scan.id }}" aria-label="Delete scan for {{ scan.job_title }} at {{ scan.company }}">
+                    <i class="bi bi-trash" aria-hidden="true"></i>
+                    <span class="visually-hidden">Delete</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    <script type="application/json" class="scan-data">{{ scan | tojson }}</script>
+</div>
